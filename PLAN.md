@@ -84,7 +84,7 @@ Duplicate check: skips `COMMENT`, `HISTORY` and blank keywords. Any other repeat
 - repeated keyword (e.g. `XTENSION`, `BUNIT`) → both cards in `Cards`, `Get` returns the first,
   one warning
 
-### 3. HDU walk — `internal/fits/file.go`
+### 3. HDU walk — `internal/fits/file.go` ✅ done
 `type HDU struct { Index int; Type string; Header Header }`
 `func ReadFile(path string) ([]HDU, []string, error)`:
 - stat size; not multiple of 2880 → hard error.

@@ -54,6 +54,7 @@ file2.fits
 - Files in testdata/ are read-only inputs: don't modify or delete them.
 - Anything needed to parse correctly is in scope (e.g. PCOUNT/GCOUNT to skip
   an HDU's data and reach the next one).
+- Don't commit; I'll review and commit.
 
 ## Error handling
 - Structural problems are hard errors: missing END, truncated file / length

@@ -43,9 +43,9 @@ file2.fits
   Numeric values: print exactly as written in the header.
 - `-----` goes before each file only (no trailing separator after the last).
 - Warnings and errors go to stderr; the summary goes to stdout.
-
 - A repeated keyword is a warning (keep all cards; the first occurrence is
   the one used). COMMENT, HISTORY and blank keywords may repeat freely.
+- When writing tests first, add minimal stubs (zero-value returns) so the tests compile and fail on their assertions, not on missing symbols.
 
 ## Constraints
 - Go standard library only. Do not add a FITS library: parsing the format

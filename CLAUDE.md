@@ -44,6 +44,9 @@ file2.fits
 - `-----` goes before each file only (no trailing separator after the last).
 - Warnings and errors go to stderr; the summary goes to stdout.
 
+- A repeated keyword is a warning (keep all cards; the first occurrence is
+  the one used). COMMENT, HISTORY and blank keywords may repeat freely.
+
 ## Constraints
 - Go standard library only. Do not add a FITS library: parsing the format
   by hand is a deliberate part of this project.

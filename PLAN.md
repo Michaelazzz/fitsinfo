@@ -8,12 +8,10 @@ per-HDU summary described in CLAUDE.md, stdlib only, parsing FITS by hand.
 Decisions made with the user:
 - Table dims: `NAXIS1: 20 (bytes per row)`, `NAXIS2: 11 (rows)`.
 - No WCS keywords in an HDU → omit the `WCS keywords:` heading entirely.
-- Repeated keyword → all cards are kept in order; lookups use the first occurrence.
-  - Commentary keywords (`COMMENT`, `HISTORY`, blank keyword) are exempt from duplicate checks.
-  - A repeated `XTENSION` keeps both cards and gives **no** warning.
-  - Any other repeated value keyword still gets a warning.
+- Repeated keyword → all cards are kept in order; lookups use the first occurrence; one warning
+  per repeated keyword (now in CLAUDE.md). `COMMENT`, `HISTORY` and blank keywords may repeat
+  without a warning. This includes `XTENSION`, so a repeated one warns too.
 - Golden files need the user's approval before they're used as test expectations.
-- This plan is saved to `PLAN.md` at the repo root as soon as it's approved.
 
 ## What testdata/ actually contains (inspected)
 | File | HDUs | Notes |
@@ -29,8 +27,8 @@ tests (testdata/ is read-only).
 
 ## Edge cases I expect to be tricky
 1. **Duplicate `XTENSION`** in the BINTABLE header of small_perplanebeam.fits (card 13 repeats
-   it). → keep both cards, type comes from the first, no warning. The test checks that there are
-   no warnings for this file.
+   it). → keep both cards, type comes from the first, one warning naming `XTENSION`. The test
+   checks for exactly that warning.
 2. **Blank cards** (all spaces) mid-header in that same BINTABLE. Skip them silently; they're legal.
 3. **Reaching HDU 1**: the primary data is 20×21×11×4 = 18480 bytes → padded to 20160. Header is
    61 cards → 2 blocks. Getting either rounding wrong lands on garbage instead of `XTENSION`
@@ -56,9 +54,9 @@ tests (testdata/ is read-only).
 
 ## Steps (each ends with `go test ./...` and `gofmt -l .` clean)
 
-### 0. Save this plan as `PLAN.md` at the repo root.
+### 0. Save this plan as `PLAN.md` at the repo root. ✅ done
 
-### 1. Card parsing — `internal/fits/card.go`
+### 1. Card parsing — `internal/fits/card.go` ✅ done
 `type Card struct { Keyword, Value string; IsString, HasValue bool }`
 `func parseCard(b []byte) (Card, error)` — error is a *warning*, card still returned best-effort.
 - Keyword = cols 1–8 trimmed; value only if cols 9–10 == `"= "`.
@@ -74,8 +72,8 @@ returning the first card with that keyword.
 `func readHeader(r io.Reader) (Header, warnings []string, err error)` reads 2880-byte blocks,
 80-byte cards, stops after END's block. EOF before END → hard error "missing END";
 partial block → hard error "truncated".
-Duplicate check: skips commentary keywords (`COMMENT`, `HISTORY`, blank) and `XTENSION`.
-Any other repeated keyword gives one warning.
+Duplicate check: skips `COMMENT`, `HISTORY` and blank keywords. Any other repeated keyword
+(including `XTENSION`) gives one warning.
 **Test**: synthetic headers built by a test helper `makeHeader(cards ...string) []byte`
 (pads cards to 80, block to 2880):
 - END on card 36 (exactly one block)
@@ -83,8 +81,8 @@ Any other repeated keyword gives one warning.
 - no END → error
 - short last block → error
 - repeated COMMENT/HISTORY/blank → no warning
-- repeated XTENSION → both cards in `Cards`, `Get` returns the first, no warning
-- repeated other keyword (e.g. `BUNIT`) → `Get` returns the first, one warning
+- repeated keyword (e.g. `XTENSION`, `BUNIT`) → both cards in `Cards`, `Get` returns the first,
+  one warning
 
 ### 3. HDU walk — `internal/fits/file.go`
 `type HDU struct { Index int; Type string; Header Header }`
@@ -93,7 +91,8 @@ Any other repeated keyword gives one warning.
 - loop: readHeader; type = `PRIMARY` for index 0 else XTENSION value; parse BITPIX/NAXIS/NAXISn/
   PCOUNT(0)/GCOUNT(1) as ints (missing/bad mandatory → hard error); seek past padded data;
   data running past EOF → hard error "truncated"; stop at EOF.
-**Test**: `small_perplanebeam.fits` → 2 HDUs, types `PRIMARY`,`BINTABLE`, no warnings; each single-HDU file → 1 HDU; synthetic PRIMARY + IMAGE + TABLE file → 3 HDUs with
+**Test**: `small_perplanebeam.fits` → 2 HDUs, types `PRIMARY`,`BINTABLE`, one warning naming
+`XTENSION`; each single-HDU file → 1 HDU; synthetic PRIMARY + IMAGE + TABLE file → 3 HDUs with
 correct types; synthetic file whose data is cut short → error.
 
 ### 4. Summary formatting — `internal/fits/summary.go`

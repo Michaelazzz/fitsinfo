@@ -1,0 +1,8 @@
+-----
+128_128_gaussian_model_one_component.fits
+    HDU 0: PRIMARY
+        BITPIX: -32
+        NAXIS: 2
+        Dimensions:
+            NAXIS1: 128
+            NAXIS2: 128

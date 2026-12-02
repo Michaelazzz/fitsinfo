@@ -95,7 +95,7 @@ Duplicate check: skips `COMMENT`, `HISTORY` and blank keywords. Any other repeat
 `XTENSION`; each single-HDU file → 1 HDU; synthetic PRIMARY + IMAGE + TABLE file → 3 HDUs with
 correct types; synthetic file whose data is cut short → error.
 
-### 4. Summary formatting — `internal/fits/summary.go`
+### 4. Summary formatting — `internal/fits/summary.go` ✅ done
 `func WriteSummary(w io.Writer, name string, hdus []HDU)` — writes `-----`, name, then per HDU the
 indented block from CLAUDE.md (4-space steps). Dimensions labelled `NAXISn`; for `BINTABLE`/`TABLE`
 add ` (bytes per row)` / ` (rows)`. WCS: for kw in CTYPE, CRVAL, CDELT, CUNIT, for i in 1..NAXIS,

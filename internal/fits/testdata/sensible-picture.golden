@@ -1,0 +1,8 @@
+-----
+sensible-picture.fits
+    HDU 0: PRIMARY
+        BITPIX: 8
+        NAXIS: 2
+        Dimensions:
+            NAXIS1: 500
+            NAXIS2: 500

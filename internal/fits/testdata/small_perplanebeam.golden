@@ -1,0 +1,28 @@
+-----
+small_perplanebeam.fits
+    HDU 0: PRIMARY
+        BITPIX: -32
+        NAXIS: 3
+        Dimensions:
+            NAXIS1: 20
+            NAXIS2: 21
+            NAXIS3: 11
+        WCS keywords:
+            CTYPE1: RA---SIN
+            CTYPE2: DEC--SIN
+            CTYPE3: FREQ
+            CRVAL1: 2.477290884357E+02
+            CRVAL2: -4.872689444444E+01
+            CRVAL3: 9.073634849111E+10
+            CDELT1: -2.166666666667E-04
+            CDELT2: 2.166666666667E-04
+            CDELT3: -3.051757812243E+04
+            CUNIT1: deg
+            CUNIT2: deg
+            CUNIT3: Hz
+    HDU 1: BINTABLE
+        BITPIX: 8
+        NAXIS: 2
+        Dimensions:
+            NAXIS1: 20 (bytes per row)
+            NAXIS2: 11 (rows)

@@ -1,0 +1,22 @@
+-----
+M17_SWex_unittest.fits
+    HDU 0: PRIMARY
+        BITPIX: -32
+        NAXIS: 3
+        Dimensions:
+            NAXIS1: 31
+            NAXIS2: 31
+            NAXIS3: 5
+        WCS keywords:
+            CTYPE1: RA---SIN
+            CTYPE2: DEC--SIN
+            CTYPE3: FREQ
+            CRVAL1: 2.750875000001E+02
+            CRVAL2: -1.620277777779E+01
+            CRVAL3: 8.675139618840E+10
+            CDELT1: -1.111111111111E-04
+            CDELT2: 1.111111111111E-04
+            CDELT3: -2.442377011414E+05
+            CUNIT1: deg
+            CUNIT2: deg
+            CUNIT3: Hz

@@ -66,7 +66,7 @@ tests (testdata/ is read-only).
 `BUNIT = 'Jy/beam ' /unit`, `X = 'it''s'`, COMMENT with `'`, blank card, `DATE-OBS`, numeric
 `-2.166666666667E-04` verbatim, unclosed string → warning, bad keyword chars → warning.
 
-### 2. Header reading — `internal/fits/header.go`
+### 2. Header reading — `internal/fits/header.go` ✅ done
 `type Header struct { Cards []Card }` (all cards kept, in order) with `Get(key) (Card, bool)`
 returning the first card with that keyword.
 `func readHeader(r io.Reader) (Header, warnings []string, err error)` reads 2880-byte blocks,

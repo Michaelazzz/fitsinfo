@@ -104,6 +104,15 @@ func TestReadFileSyntheticExtensions(t *testing.T) {
 			"END",
 		),
 		dataBlocks(1),
+		// Empty image: NAXIS = 0 → no data blocks, next header follows at once.
+		makeHeader(t,
+			"XTENSION= 'IMAGE   '",
+			"BITPIX  =                    8",
+			"NAXIS   =                    0",
+			"PCOUNT  =                    0",
+			"GCOUNT  =                    1",
+			"END",
+		),
 		// ASCII table, 5 rows of 20 bytes → 1 data block.
 		makeHeader(t,
 			"XTENSION= 'TABLE   '",
@@ -139,7 +148,7 @@ func TestReadFileSyntheticExtensions(t *testing.T) {
 	if len(warns) != 0 {
 		t.Errorf("unexpected warnings: %q", warns)
 	}
-	if got, want := strings.Join(hduTypes(hdus), ","), "PRIMARY,IMAGE,TABLE,BINTABLE"; got != want {
+	if got, want := strings.Join(hduTypes(hdus), ","), "PRIMARY,IMAGE,IMAGE,TABLE,BINTABLE"; got != want {
 		t.Errorf("types = %s, want %s", got, want)
 	}
 }

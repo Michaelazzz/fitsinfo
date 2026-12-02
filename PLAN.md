@@ -107,7 +107,7 @@ above (not by copying program output), so they actually check something.
 **Approval gate:** after writing the four golden files I stop and show them to you. I won't write
 the summary code or move on to step 5 until you've approved them or asked for changes.
 
-### 5. CLI — `cmd/fitsinfo/main.go`
+### 5. CLI — `cmd/fitsinfo/main.go` ✅ done
 `run(args []string, stdout, stderr io.Writer) int` called by `main`. Per file: ReadFile; on error
 print `fitsinfo: <file>: <err>` to stderr, remember failure, continue; else print warnings
 (`fitsinfo: <file>: warning: …`) to stderr and WriteSummary to stdout. No args → usage, exit 2.
